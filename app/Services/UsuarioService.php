@@ -6,7 +6,12 @@ final class UsuarioService {
     public function __construct() {}
 
     public function cadastrar(array $dados):Usuario {
-        $Usuario = Usuario::criar($dados);
+        $Usuario = Usuario::criar([
+            "avatar" => $dados['avatar'],
+            "nome" => $dados['nome'],
+            "email" => $dados['email'],
+            "senha_hash" => password_hash($dados['senha'], PASSWORD_BCRYPT),
+        ]);
         return $Usuario;
     }
 
@@ -15,13 +20,23 @@ final class UsuarioService {
         return $Usuarios;
     }
 
-    public function verUm(int $id): Usuario {
+    public function verUm(int $id) : Usuario {
         $Usuario = Usuario::buscar($id);
         return $Usuario;
     }
 
+    public function verEmail(string $email) : Usuario {
+        $Usuario = Usuario::buscarPor("email",$email);
+        return $Usuario;
+    }
+
     public function atualizarUm(Usuario $Usuario, array $dados): void {
-        $Usuario->atualizar($dados);
+        $Usuario->atualizar([
+            "avatar" => $dados['avatar'],
+            "nome" => $dados['nome'],
+            "email" => $dados['email'],
+            "senha_hash" => isset($dados['senha']) ? password_hash($dados['senha'], PASSWORD_BCRYPT): $Usuario->senha_hash,
+        ]);
     }
 
     public function deletarUm(Usuario $Usuario):void {

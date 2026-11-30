@@ -18,8 +18,17 @@ $app->group("/api", function (Haki $app) {
         $app->delete('/{id}', [CategoriaController::class, "deletarUm"]);
     });
 
-        $app->group("/cursos", function (Haki $app) {
+    $app->group("/cursos", function (Haki $app) {
         $app->post('/', [CursoController::class, "cadastrar"]);
+        $app->get('/', [CursoController::class, "verTodos"]);
+        $app->get('/{id}', [CursoController::class, "verUm"]);
+        $app->put('/{id}', [CursoController::class, "atualizarUm"]);
+        $app->delete('/{id}', [CursoController::class, "deletarUm"]);
+    });
+
+    $app->group("/usuarios", function (Haki $app) {
+        $app->post('/cadastrar', [CursoController::class, "cadastrar"]);
+        $app->post('/login', [CursoController::class, "login"]);
         $app->get('/', [CursoController::class, "verTodos"]);
         $app->get('/{id}', [CursoController::class, "verUm"]);
         $app->put('/{id}', [CursoController::class, "atualizarUm"]);
