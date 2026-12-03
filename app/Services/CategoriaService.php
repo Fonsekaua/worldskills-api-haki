@@ -11,12 +11,12 @@ final class CategoriaService {
         return $categoria;
     }
 
-    public function verTodos(): Array {
+    public function verTodos(): array {
         $cursos = Categoria::buscarTodos();
         return $cursos;
     }
 
-    public function verUm(int $id): Categoria {
+    public function verUm(int $id): ?Categoria {
         $categoria = Categoria::buscar($id);
         return $categoria;
     }

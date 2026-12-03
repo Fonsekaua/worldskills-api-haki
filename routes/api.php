@@ -1,11 +1,15 @@
 <?php
 
 declare(strict_types=1);
-
+header("Access-Control-Allow-Origin: http://localhost:3000");
+header("Access-Control-Allow-Methods: GET, POST, PUT, DELETE, OPTIONS");
+header("Access-Control-Allow-Headers: Content-Type, Authorization");
 use App\Controllers\CategoriaController;
 use App\Controllers\CursoController;
 use App\Controllers\HomeController;
 use Haki\Haki;
+
+
 
 $app->get('/', [HomeController::class, 'index']);
 

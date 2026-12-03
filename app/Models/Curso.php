@@ -6,6 +6,7 @@ use Elo\Modelo;
 
 class Curso extends Modelo
 {
+    protected array $ocultos = ["criado_em","atualizado_em"];
     protected array $pertenceA = [
         "categoria" =>  [Categoria::class]
     ];

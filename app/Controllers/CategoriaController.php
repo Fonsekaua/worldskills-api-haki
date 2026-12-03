@@ -9,12 +9,12 @@ use App\Models\Curso;
 use App\Requests\AtualizarCategoriaRequest;
 use App\Requests\CadastrarCategoriaRequest;
 use App\Services\CategoriaService;
-use Haki\Http\Request;
+use App\Services\CursoService;
 use Haki\Http\Response;
 
 final class CategoriaController
 {
-    public function __construct(readonly private CategoriaService $service) {}
+    public function __construct(readonly private CategoriaService $service, readonly CursoService $cursoService) {}
 
     public function cadastrar(CadastrarCategoriaRequest $req, Response $res): Response
     {
@@ -51,7 +51,7 @@ final class CategoriaController
     {
         $categoria = $this->service->verUm($id);
 
-        if ($categoria == null) {
+        if (empty($categoria)) {
             return $res->json([
                 "status" => 404,
                 "erro" => "Categoria não encontrada",
@@ -62,7 +62,7 @@ final class CategoriaController
 
             ], 404);
         }
-        $cursos = Curso::buscarPor("categoria_id", $id);
+        $cursos = $this->cursoService->verTodos($categoria->id);
 
         return $res->json([
             "status" => 200,
@@ -113,8 +113,8 @@ final class CategoriaController
 
             ], 404);
         }
+        $cursos = $this->cursoService->verTodos($categoria->id);
 
-        $cursos = Curso::buscarPor("categoria_id", (int) $id);
         if ($cursos != null) {
             return $res->json([
                 "status" => 409,

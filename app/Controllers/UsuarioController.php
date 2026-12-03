@@ -4,14 +4,10 @@ declare(strict_types=1);
 
 namespace App\Controllers;
 
-use App\Models\Categoria;
-use App\Models\Usuario;
 use App\Requests\AtualizarUsuarioRequest;
 use App\Requests\CadastrarUsuarioRequest;
-use App\Requests\UsuarioLoginRequest;
+
 use App\Services\UsuarioService;
-use Haki\Auth\Auth;
-use Haki\Http\Request;
 use Haki\Http\Response;
 
 final class UsuarioController
@@ -41,31 +37,7 @@ final class UsuarioController
             "usuario" => $Usuario
         ], 201);
     }
-    public function login(UsuarioLoginRequest $req, Auth $auth, Response $res): Response
-    {
-        $data = $req->validated();
-        $Usuario = $this->service->verEmail($data['email']);
-        $verificarSenhaHash = password_verify($data['senha'], $Usuario->senha_hash);
 
-        if ($Usuario == null || !$verificarSenhaHash) {
-            return $res->json([
-                "status" => 409,
-                "erro" => "Credenciais invalidas",
-                "detalhes" => [
-                    "campo" => "email e senha",
-                    "mensagem" => "Email ou Senha invalidos"
-                ]
-
-            ], 409);
-        }
-
-        return $res->json([
-            "mensagem" => "Usuario logado com sucesso",
-            "auth" => $auth->login($Usuario->id, [
-            "nome" => $Usuario->nome
-        ])
-        ]);
-    }
     public function verTodos(Response $res): Response
     {
 

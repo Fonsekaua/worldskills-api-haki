@@ -31,22 +31,21 @@ final class CursoController
 
             ], 400);
         }
-        if ($data["nivel"] == "INICIANTE" || $data["mivel"] == "INTERMEDIARIO" || $data['nivel'] == "AVANCADO") {
-            $curso = $this->service->cadastrar($data);
-
+        if ($data["nivel"] != "INICIANTE" && $data["nivel"] != "INTERMEDIARIO" && $data['nivel'] != "AVANCADO") {
             return $res->json([
-                "mensagem" => "Curso criado com sucesso!",
-                "curso" => $curso
-            ], 201);
+                "erro" => "Dados inválidos",
+                "status" => 422,
+                "campos" => [
+                    "nivel" => ["O campo nivel precisa ser INICIANTE OU INTERMEDIARIO OU AVANCADO."],
+                ]
+            ]);
         }
+        $curso = $this->service->cadastrar($data);
 
         return $res->json([
-            "erro" => "Dados inválidos",
-            "status" => 422,
-            "campos" => [
-                "nivel" => ["O campo nivel precisa ser INICIANTE OU INTERMEDIARIO OU AVANCADO."],
-            ]
-        ]);
+            "mensagem" => "Curso criado com sucesso!",
+            "curso" => $curso
+        ], 201);
     }
 
     public function verTodos(Request $req, Response $res): Response

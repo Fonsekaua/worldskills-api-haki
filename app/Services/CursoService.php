@@ -10,9 +10,13 @@ final class CursoService {
         return $curso;
     }
 
-    public function verTodos(): Array {
-        $cursos = Curso::buscarTodos();
-        return $cursos;
+    public function verTodos(?int $categoria_id = null): ?array {
+        if(!empty($categoria_id)) {
+            return Curso::buscarTodos([
+                "categoria_id" => $categoria_id
+            ]);
+        }
+        return Curso::buscarTodos();
     }
 
     public function verUm(int $id): Curso {
